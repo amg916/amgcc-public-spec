@@ -450,3 +450,16 @@ Do NOT diverge from this spec without raising it. Conformance is what makes the 
 Current version: `1.0.0`. Set in your `DEPT_MANIFEST.json` so the import script knows which contract revision you targeted.
 
 Breaking changes to this spec bump the major. Additive changes bump the minor. Bug fixes bump the patch.
+
+---
+
+## 14. Agent rosters — REQUIRED reading
+
+Before you scaffold rooms or sub-agents in `src/data/<dept>Data.ts`, read the locked agent rosters:
+
+- **Private:** `AGENT_ROSTERS.md` in this repo
+- **Public mirror (for Replit agents):** https://raw.githubusercontent.com/amg916/amgcc-public-spec/main/AGENT_ROSTERS.md
+
+Your dept's room count, room labels, and agent membership per room must match the roster exactly. The brain `/api/brain/state` response should expose `rooms[]` matching that structure.
+
+If a roster line conflicts with this spec, the roster wins (it's the more recent canonical decision).
