@@ -168,3 +168,15 @@ When this CC's brain reports `agents_total` and per-room breakdown in `/api/brai
 ---
 
 ## Locked: 2026-05-02 by Daniel
+
+---
+
+## Locked update 2026-05-02 — CEO = Brain (one tile, one role)
+
+Per Daniel: collapse the CEO and the Brain into a single role per dept. The CEO agent IS the brain — owns `/api/brain/state`, owns the heartbeat, owns fleet.events emission, AND is the chat interface for Daniel. No separate invisible Brain process. This:
+
+- Reduces 1 abstraction layer
+- Means clicking the CEO tile shows: Daniel-chat AND the dept's full brain rollup (KPI tiles + alerts + recent events + agents[] roster + Quick actions for the whole dept)
+- Per-agent panels still exist (one per non-CEO room) and write events into the same fleet.events that the CEO/Brain reads
+
+Implementation note for Replit agents: server-side, the brain endpoints stay where they are (`/api/brain/state`, `/events`, `/health`). Client-side, the CEO Office tile's panel becomes the canonical dept dashboard (chat + KPIs + alerts + agents roster + activity feed). The "old Brain" infra-only tile concept is dropped — there's no separate Brain entity.
